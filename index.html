@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fun Food Court</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(120deg, #ffecd2, #fcb69f);
+    }
+
+    header {
+      background: #ff5722;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .price {
+      color: green;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    button {
+      background: #ff5722;
+      color: white;
+      border: none;
+      padding: 10px;
+      width: 100%;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #e64a19;
+    }
+
+    .cart {
+      margin-top: 30px;
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    footer {
+      background: #222;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>🍔 Fun Food Court</h1>
+  <p>Delicious Food • Fast Order • Happy Mood 😋</p>
+</header>
+
+<div class="container">
+  <h2>Menu</h2>
+
+  <div class="menu">
+    <div class="card"><h3>Burger</h3><p class="price">₹120</p><button onclick="add('Burger',120)">Add</button></div>
+    <div class="card"><h3>Pizza</h3><p class="price">₹250</p><button onclick="add('Pizza',250)">Add</button></div>
+    <div class="card"><h3>Dosa</h3><p class="price">₹80</p><button onclick="add('Dosa',80)">Add</button></div>
+    <div class="card"><h3>Fried Rice</h3><p class="price">₹150</p><button onclick="add('Fried Rice',150)">Add</button></div>
+    <div class="card"><h3>Noodles</h3><p class="price">₹140</p><button onclick="add('Noodles',140)">Add</button></div>
+    <div class="card"><h3>Ice Cream</h3><p class="price">₹60</p><button onclick="add('Ice Cream',60)">Add</button></div>
+  </div>
+
+  <div class="cart">
+    <h2>Your Cart</h2>
+    <ul id="items"></ul>
+    <h3>Total: ₹<span id="total">0</span></h3>
+    <button onclick="placeOrder()">Place Order</button>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 Fun Food Court | Tamil Nadu</p>
+</footer>
+
+<script>
+  let cart = [];
+  let total = 0;
+
+  function add(name, price) {
+    cart.push({ name, price });
+    total += price;
+
+    const li = document.createElement("li");
+    li.textContent = name + " - ₹" + price;
+    document.getElementById("items").appendChild(li);
+    document.getElementById("total").textContent = total;
+  }
+
+  function placeOrder() {
+    fetch("http://localhost:3000/order", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ cart, total })
+    })
+    .then(res => res.json())
+    .then(data => alert(data.message));
+  }
+</script>
+
+</body>
+</html>
